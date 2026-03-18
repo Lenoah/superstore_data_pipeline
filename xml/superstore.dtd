@@ -1,0 +1,53 @@
+<!-- ============================================================
+   DTD pour le fichier XML Superstore
+   Définit la structure et les règles de validation
+   ============================================================ -->
+
+<!-- Élément racine : contient une ou plusieurs commandes -->
+<!ELEMENT orders (order+)>
+
+<!-- Commande : a un attribut id et contient des sous-éléments -->
+<!ELEMENT order (order_date, ship_date, ship_mode, customer, lines)>
+<!ATTLIST order id CDATA #REQUIRED>
+
+<!-- Dates de commande et livraison -->
+<!ELEMENT order_date (#PCDATA)>
+<!ELEMENT ship_date (#PCDATA)>
+
+<!-- Mode de livraison -->
+<!ELEMENT ship_mode (#PCDATA)>
+
+<!-- Client : a un attribut id et contient des informations -->
+<!ELEMENT customer (name, segment, address)>
+<!ATTLIST customer id CDATA #REQUIRED>
+
+<!-- Informations du client -->
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT segment (#PCDATA)>
+
+<!-- Adresse du client -->
+<!ELEMENT address (city, state, region, country, postal_code)>
+<!ELEMENT city (#PCDATA)>
+<!ELEMENT state (#PCDATA)>
+<!ELEMENT region (#PCDATA)>
+<!ELEMENT country (#PCDATA)>
+<!ELEMENT postal_code (#PCDATA)>
+
+<!-- Lignes de commande : contient une ou plusieurs lignes -->
+<!ELEMENT lines (line+)>
+
+<!-- Ligne de commande : a un attribut row_id et contient des détails produit -->
+<!ELEMENT line (product_id, product_name, category, sub_category, quantity, sales, discount, profit)>
+<!ATTLIST line row_id CDATA #REQUIRED>
+
+<!-- Détails du produit -->
+<!ELEMENT product_id (#PCDATA)>
+<!ELEMENT product_name (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT sub_category (#PCDATA)>
+
+<!-- Informations de vente -->
+<!ELEMENT quantity (#PCDATA)>
+<!ELEMENT sales (#PCDATA)>
+<!ELEMENT discount (#PCDATA)>
+<!ELEMENT profit (#PCDATA)>
